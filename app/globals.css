@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+/* ===== Contxt Design Tokens (Hi-Fi 계승) ===== */
+@theme {
+  --color-app: #0f1115;
+  --color-panel: #181b22;
+  --color-elev: #21252e;
+  --color-elev2: #2a2f3a;
+  --color-edge: #2e333d;
+  --color-ink: #e6e9ef;
+  --color-ink2: #9aa3b2;
+  --color-ink3: #6b7280;
+  --color-brand: #6c8cff;
+  --color-brandweak: #27314f;
+  --color-accent: #4ade80;
+  --color-warn: #f5b14c;
+  --color-code: #79c0ff;
+
+  --font-sans: var(--font-geist-sans), "Pretendard", system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), "SF Mono", Consolas, monospace;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: var(--color-app);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 답변 스트리밍 커서 */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+.cursor-blink::after {
+  content: "▍";
+  animation: blink 1s step-end infinite;
+  color: var(--color-brand);
+}
+
+/* 스크롤바 (사이드바 느낌) */
+*::-webkit-scrollbar { width: 8px; height: 8px; }
+*::-webkit-scrollbar-thumb { background: var(--color-elev2); border-radius: 4px; }
+*::-webkit-scrollbar-track { background: transparent; }
